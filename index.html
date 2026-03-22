@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Classic Snake</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel">
+        <div class="status-bar">
+          <div>
+            <p class="label">Score</p>
+            <p id="score" class="value">0</p>
+          </div>
+          <div>
+            <p class="label">Best</p>
+            <p id="best-score" class="value">0</p>
+          </div>
+          <div>
+            <p class="label">State</p>
+            <p id="game-state" class="value">Running</p>
+          </div>
+        </div>
+
+        <label class="mode-picker" for="mode-select">
+          <span class="label">Mode</span>
+          <select id="mode-select">
+            <option value="normal">Normal</option>
+            <option value="break">Break</option>
+          </select>
+        </label>
+
+        <div id="board" class="board" aria-label="Snake game board" role="grid"></div>
+
+        <div class="actions">
+          <button id="pause-button" type="button">Pause</button>
+          <button id="restart-button" type="button">Restart</button>
+        </div>
+
+        <div class="help">
+          <p>Use arrow keys or WASD to move.</p>
+          <p>Normal mode: walls end the game. Break mode: walls wrap the snake.</p>
+          <p>Press Space to pause and Enter to restart after game over.</p>
+        </div>
+
+        <div class="touch-controls" aria-label="On-screen controls">
+          <button type="button" data-direction="up">Up</button>
+          <div class="touch-row">
+            <button type="button" data-direction="left">Left</button>
+            <button type="button" data-direction="down">Down</button>
+            <button type="button" data-direction="right">Right</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

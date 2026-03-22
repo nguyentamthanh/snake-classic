@@ -1,0 +1,154 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #f4f4f0;
+  color: #1c1c18;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f4f4f0;
+}
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+
+.panel {
+  width: min(100%, 540px);
+  display: grid;
+  gap: 16px;
+}
+
+.status-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.status-bar > div,
+.mode-picker,
+.actions button,
+.touch-controls button,
+.board,
+.help {
+  border: 1px solid #b9b6ab;
+  border-radius: 10px;
+  background: #fffef8;
+}
+
+.status-bar > div {
+  padding: 12px;
+}
+
+.mode-picker {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+}
+
+.mode-picker select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #b9b6ab;
+  border-radius: 8px;
+  font: inherit;
+  background: #fffef8;
+  color: inherit;
+}
+
+.label {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #676454;
+}
+
+.value {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
+  gap: 2px;
+  padding: 10px;
+  aspect-ratio: 1;
+}
+
+.cell {
+  background: #ece8da;
+  border-radius: 3px;
+}
+
+.cell-snake {
+  background: var(--snake-fill, #4d8f41);
+}
+
+.cell-head {
+  outline: 2px solid #263f25;
+  outline-offset: -2px;
+}
+
+.cell-food {
+  background: #be4b49;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.actions button,
+.touch-controls button {
+  padding: 12px 14px;
+  font: inherit;
+  color: inherit;
+}
+
+.help {
+  padding: 12px;
+}
+
+.help p {
+  margin: 0;
+}
+
+.help p + p {
+  margin-top: 6px;
+}
+
+.touch-controls {
+  display: none;
+  gap: 10px;
+}
+
+.touch-controls > button,
+.touch-row {
+  width: 100%;
+}
+
+.touch-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 720px) {
+  .touch-controls {
+    display: grid;
+  }
+}
